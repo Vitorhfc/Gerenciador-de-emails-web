@@ -1,0 +1,13 @@
+.btn, .tab { transition: filter .15s, transform .15s; }
+.btn:hover, .tab:hover { filter: brightness(1.12); }
+.btn:active { transform: scale(.97); }
+#toast { transition: opacity .2s; }
+dialog[open] { animation: open .2s ease-out; }
+.skeleton { height: 170px; border-radius: var(--radius); background: var(--line); animation: pulse 1s infinite alternate; }
+@keyframes open { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pulse { to { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@keyframes spin { to { rotate: 360deg; } }
+.icon-btn.spin { animation: spin .8s linear infinite; }
+.btn, .icon-btn, .tab { transition: background-color .18s, filter .18s, transform .18s; }
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }

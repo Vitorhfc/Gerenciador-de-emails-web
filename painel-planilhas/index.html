@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Planilhas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/modals.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="app" id="app" data-sidebar="open">
+  <aside class="sidebar glass" id="sidebar" aria-label="Menu lateral">
+    <div class="brand">📋 Painel</div>
+    <nav id="tabs" class="tabs" aria-label="Abas"></nav>
+    <p id="source" class="muted source" role="status"></p>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="content">
+    <header class="topbar glass">
+      <button id="menu" class="icon-btn" aria-label="Alternar menu" aria-controls="sidebar">☰</button>
+      <h1 id="title"></h1>
+      <span id="spinner" class="spinner" role="status" aria-label="Carregando" hidden></span>
+      <div class="corner">
+        <select id="mode" class="mini" aria-label="Fonte dos dados">
+          <option value="offline">Offline</option>
+          <option value="online">Online</option>
+        </select>
+        <button id="sync" class="icon-btn" title="Sincronizar agora" aria-label="Sincronizar agora">⟳</button>
+        <button id="settings" class="icon-btn" title="Configurações" aria-label="Configurações">⚙</button>
+        <button id="clear" class="icon-btn danger" title="Limpar dados locais" aria-label="Limpar dados locais">🗑</button>
+      </div>
+    </header>
+    <main class="main">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar em qualquer campo" aria-label="Buscar">
+        <select id="filter" aria-label="Filtrar"></select>
+        <button id="new" class="btn primary">+ Novo registro</button>
+      </div>
+      <section id="grid" class="grid" aria-live="polite"></section>
+    </main>
+  </div>
+</div>
+<dialog id="modal" class="glass"></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
